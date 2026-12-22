@@ -1,5 +1,5 @@
 import 'package:bloc/bloc.dart';
-import 'package:meta/meta.dart';
+import 'package:flutter/foundation.dart';
 import 'package:cubit_and_bloc/model/cart_item.dart';
 import 'package:cubit_and_bloc/model/product_model.dart';
 
