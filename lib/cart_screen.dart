@@ -31,9 +31,8 @@ class CartScreen extends StatelessWidget {
                       ),
                       trailing: IconButton(
                         icon: const Icon(Icons.remove),
-                        onPressed: () => context
-                            .read<CartCubit>()
-                            .decrease(item.product.id),
+                        onPressed: () =>
+                            context.read<CartCubit>().decrease(item.product.id),
                       ),
                     );
                   },
