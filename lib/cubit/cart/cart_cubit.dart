@@ -1,0 +1,54 @@
+import 'package:bloc/bloc.dart';
+import 'package:meta/meta.dart';
+import 'package:cubit_and_bloc/model/cart_item.dart';
+import 'package:cubit_and_bloc/model/product_model.dart';
+
+part 'cart_state.dart';
+
+class CartCubit extends Cubit<CartState> {
+  CartCubit() : super(const CartState());
+
+  void addToCart(ProductModel product) {
+    final exists = state.items.any((i) => i.product.id == product.id);
+    if (exists) {
+      increase(product.id);   // موجود؟ زوّد الكمية بدل ما تكرره
+      return;
+    }
+    emit(state.copyWith(
+      items: [...state.items, CartItem(product: product)],
+    ));
+  }
+
+  void removeFromCart(String productId) {
+    emit(state.copyWith(
+      items: state.items.where((i) => i.product.id != productId).toList(),
+    ));
+  }
+
+  void increase(String productId) {
+    emit(state.copyWith(
+      items: state.items
+          .map((i) => i.product.id == productId
+              ? i.copyWith(quantity: i.quantity + 1)
+              : i)
+          .toList(),
+    ));
+  }
+
+  void decrease(String productId) {
+    final item =
+        state.items.where((i) => i.product.id == productId).firstOrNull;
+    if (item == null) return;
+    if (item.quantity <= 1) {
+      removeFromCart(productId);   // متنزلش لصفر أو سالب
+      return;
+    }
+    emit(state.copyWith(
+      items: state.items
+          .map((i) => i.product.id == productId
+              ? i.copyWith(quantity: i.quantity - 1)
+              : i)
+          .toList(),
+    ));
+  }
+}
