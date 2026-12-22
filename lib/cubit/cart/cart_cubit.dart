@@ -53,7 +53,7 @@ class CartCubit extends Cubit<CartState> {
     if (item == null) return;
     if (item.quantity <= 1) {
       removeFromCart(productId); // remove item if quantity is 1 or less
-            return;
+      return;
     }
     emit(
       state.copyWith(
